@@ -1,22 +1,32 @@
+"""MakeFun competition entry.
+
+When run, writes the exact ANSWER as UTF-8 to /output/entry.txt with no
+trailing newline or extra text.
+
+Usage:
+    python main.py              # writes to default /output/entry.txt
+    python main.py <path>       # writes to the given output path
+"""
+
+import sys
 import os
 
-ANSWER = 'Your face looks peaceful, but your jaw is slowly liquefying my inner foam.'
+ANSWER = "Your face looks peaceful, but your jaw is slowly liquefying my inner foam."
 
-def validate_single_line(text: str) -> str:
-    if not isinstance(text, str) or not text.strip():
-        raise ValueError('Answer must be non-empty text.')
-    if '\n' in text or '\r' in text:
-        raise ValueError('Answer must be a single line.')
-    if not (1 <= len(text) <= 199):
-        raise ValueError('Answer length must be between 1 and 199 characters.')
-    return text
 
-def write_entry(path: str = '/output/entry.txt') -> str:
-    validated = validate_single_line(ANSWER)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        f.write(validated)
-    return path
+def main():
+    # Support an optional output path argument for testing
+    output_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
 
-if __name__ == '__main__':
-    write_entry()
+    # Ensure the output directory exists
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+
+    # Write the ANSWER as UTF-8 with no trailing newline
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(ANSWER)
+
+
+if __name__ == "__main__":
+    main()
